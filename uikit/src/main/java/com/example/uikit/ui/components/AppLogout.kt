@@ -1,0 +1,83 @@
+package com.example.uikit.ui.components
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.uikit.R
+import com.example.uikit.ui.theme.Caption2Bold
+import com.example.uikit.ui.theme.PinkGradient
+import com.example.uikit.ui.theme.PoppinsFontFamily
+import com.example.uikit.utils.AppLogger
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+
+/**
+ * Универсальный компонент кнопки выхода из библиотеки UIKit.
+ *
+ * Дата создания: 07-12-2026
+ * Автор создания: Участник №67
+ */
+
+@Composable
+fun Logout(
+    onLogoutClick: () -> Unit,
+    modifier: Modifier = Modifier
+){
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(start = 143.dp).then(modifier),
+        verticalAlignment = Alignment.CenterVertically
+    ){
+
+
+        Icon(
+            painter = painterResource(R.drawable.logout_icon),
+            contentDescription = null,
+            tint = Color(0xFFFA5075),
+            modifier = Modifier.size(width =  18.dp, height = 18.dp).clickable{
+                AppLogger.info(
+                    "AppBottomBar",
+                    "Нажатие",
+                    "Нажитие на 'Logout'"
+                )
+                onLogoutClick()},
+
+            )
+
+        Spacer(modifier = Modifier.width(18.dp))
+
+        Text("Logout",
+            style = MaterialTheme.typography.titleMedium,
+        )
+
+    }
+}
