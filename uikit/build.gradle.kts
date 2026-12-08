@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
+
 }
 
 android {
@@ -19,7 +20,24 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    publishing{
+        singleVariant("release")
+    }
+
 }
+
+apply(plugin = "maven-publish")
+
+afterEvaluate {
+    extensions.configure<PublishingExtension>{
+        publications {
+            create<MavenPublication>("release") {
+                from(components["release"])
+            }
+        }
+    }
+}
+
 
 dependencies {
     implementation(libs.androidx.appcompat)
