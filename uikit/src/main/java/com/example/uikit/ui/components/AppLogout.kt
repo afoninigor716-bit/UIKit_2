@@ -40,6 +40,9 @@ import com.example.uikit.ui.theme.PoppinsFontFamily
 import com.example.uikit.utils.AppLogger
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+import com.example.uikit.ui.theme.Pink
+import com.example.uikit.ui.theme.Title3Medium
 
 /**
  * Универсальный компонент кнопки выхода из библиотеки UIKit.
@@ -48,36 +51,54 @@ import androidx.compose.runtime.setValue
  * Автор создания: Участник №67
  */
 
+@Preview(showBackground = true)
+@Composable
+fun PRAppLogout(){
+    Logout(
+        onLogoutClick = {}
+    )
+}
+
 @Composable
 fun Logout(
     onLogoutClick: () -> Unit,
     modifier: Modifier = Modifier
 ){
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 143.dp).then(modifier),
-        verticalAlignment = Alignment.CenterVertically
-    ){
-
-
-        Icon(
-            painter = painterResource(R.drawable.logout_icon),
-            contentDescription = null,
-            tint = Color(0xFFFA5075),
-            modifier = Modifier.size(width =  18.dp, height = 18.dp).clickable{
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color.Transparent)
+            .size(89.dp, 24.dp)
+            .clickable{
                 AppLogger.info(
                     "AppBottomBar",
                     "Нажатие",
                     "Нажитие на 'Logout'"
                 )
-                onLogoutClick()},
+                onLogoutClick()
+            },
+        contentAlignment = Alignment.Center
+    ){
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 143.dp).then(modifier),
+            verticalAlignment = Alignment.CenterVertically
+        ){
 
+
+            Icon(
+                painter = painterResource(R.drawable.logout_icon),
+                contentDescription = null,
+                tint = Pink,
+                modifier = Modifier.size(width =  18.dp, height = 18.dp)
             )
 
-        Spacer(modifier = Modifier.width(18.dp))
+            Spacer(modifier = Modifier.width(18.dp))
 
-        Text("Logout",
-            style = MaterialTheme.typography.titleMedium,
-        )
+            Text("Logout",
+                style = Title3Medium,
+            )
 
+        }
     }
+
 }

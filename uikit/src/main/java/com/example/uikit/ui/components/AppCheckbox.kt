@@ -39,6 +39,8 @@ import com.example.uikit.ui.theme.PoppinsFontFamily
 import com.example.uikit.utils.AppLogger
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.tooling.preview.Preview
 import com.example.uikit.ui.theme.GradientEnd
 import com.example.uikit.ui.theme.White
 
@@ -49,8 +51,17 @@ import com.example.uikit.ui.theme.White
  * Автор создания: Участник №67
  */
 
+@Preview(showBackground = true)
 @Composable
-fun Checkbox(
+fun PRAppCheckBox(){
+    AppCheckbox(
+        true,
+        onCheckedChange = {}
+    )
+}
+
+@Composable
+fun AppCheckbox(
 
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,

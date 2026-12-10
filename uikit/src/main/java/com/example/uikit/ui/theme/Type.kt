@@ -15,6 +15,13 @@ val PoppinsFontFamily = FontFamily(
     Font(R.font.poppins_extrabold, FontWeight.ExtraBold)
 )
 
+val BigTittle = TextStyle(
+    fontFamily = PoppinsFontFamily,
+    fontWeight = FontWeight.Bold,
+    fontSize = 30.sp,
+    lineHeight = 28.sp
+)
+
 val Title1SemiBold = TextStyle(
     fontFamily = PoppinsFontFamily,
     fontWeight = FontWeight.SemiBold,
@@ -106,6 +113,13 @@ val CaptionRegular = TextStyle(
     lineHeight = 20.sp
 )
 
+val CaptionBold = TextStyle(
+    fontFamily = PoppinsFontFamily,
+    fontWeight = FontWeight.Bold,
+    fontSize = 14.sp,
+    lineHeight = 20.sp
+)
+
 val CaptionSemiBold = TextStyle(
     fontFamily = PoppinsFontFamily,
     fontWeight = FontWeight.SemiBold,
@@ -125,4 +139,10 @@ val Caption2Bold = TextStyle(
     fontWeight = FontWeight.Bold,
     fontSize = 12.sp,
     lineHeight = 20.sp
+)
+
+val BottomBarText = TextStyle(
+    fontFamily = PoppinsFontFamily,
+    fontWeight = FontWeight.Normal,
+    fontSize = 10.sp
 )

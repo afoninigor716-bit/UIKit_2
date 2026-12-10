@@ -1,5 +1,6 @@
 package com.example.uikit.ui.theme
 
+import android.hardware.lights.Light
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
@@ -15,6 +16,8 @@ val Input_icon = Color(0xFFBFC7D1)
 val Placeholder = Color(0xFF98989A)
 val Description = Color(0xFF8787A1)
 val Card_string = Color(0xFFF2F2F2)
+val Pink = Color(0xFFFA5075)
+val LightPink = Color(0xFFFFD1DC)
 
 val GradientStart = Color(0xFFFF6480)
 val GradientEnd = Color(0xFFF22E63)
