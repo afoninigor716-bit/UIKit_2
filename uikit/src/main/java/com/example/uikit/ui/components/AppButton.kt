@@ -26,9 +26,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.uikit.R
+import com.example.uikit.ui.theme.CaptionBold
+import com.example.uikit.ui.theme.CaptionSemiBold
+import com.example.uikit.ui.theme.PinkGradient
 import com.example.uikit.ui.theme.PoppinsFontFamily
 import com.example.uikit.utils.AppLogger
 
@@ -39,21 +43,26 @@ import com.example.uikit.utils.AppLogger
  * Автор создания: Участник №67
  */
 
+@Preview(showBackground = true)
+@Composable
+fun PRAppButton(){
+    AppButton(
+        "Let's Combat!",
+        onClick = {}
+    )
+}
+
+
 @Composable
 fun AppButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    backgroundBrush: Brush = Brush.linearGradient(
-        colors = listOf(Color(0xFFFF6480), Color(0xFFF22E63))
-    ),
-
-
+    backgroundBrush: Brush = PinkGradient
     ){
     Box(
         modifier = Modifier
-            .fillMaxWidth()
-            .height(58.dp)
+            .size(210.dp, 58.dp)
             .then(modifier)
             .clip(RoundedCornerShape(100))
             .clickable {
@@ -70,9 +79,8 @@ fun AppButton(
         Text(
             text = text,
             color = Color.White,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
-            fontFamily = PoppinsFontFamily
+            style = CaptionBold
         )
     }
 }
+

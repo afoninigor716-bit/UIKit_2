@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.uikit.R
@@ -41,20 +42,31 @@ import com.example.uikit.utils.AppLogger
  * Автор создания: Участник №67
  */
 
+@Preview(showBackground = true)
 @Composable
-fun LandingCard(
+fun PRAppCard(){
+    AppCard(
+        "Schedule",
+        "Easily schedule event/games\n" +
+                "then find like minded players for battle. You up for it?",
+        R.drawable.image_5,
+        route = {}
+    )
+}
+
+@Composable
+fun AppCard(
     header: String,
     description: String,
     image: Int,
     route: () -> Unit,
     modifier: Modifier = Modifier
-
 ){
     Box(
         modifier = Modifier
             .then(modifier)
             .fillMaxWidth()
-            .padding(start = 30.dp, end = 30.dp)
+            .padding(horizontal = 30.dp)
             .size(width = 315.dp, height = 169.dp)
             .clip(RoundedCornerShape(10.dp))
             .background(
@@ -96,14 +108,14 @@ fun LandingCard(
 
 
         }
-
-
         Image(
             painter = painterResource(image),
             contentDescription = null,
             modifier =  Modifier
-                .padding(top = 43.dp, start = 181.dp)
+                .padding(top = 43.dp, end = 22.dp)
                 .size(width = 112.dp, height = 107.dp)
+                .align(Alignment.CenterEnd)
+
         )
 
 

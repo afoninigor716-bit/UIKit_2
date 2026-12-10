@@ -41,6 +41,7 @@ import com.example.uikit.ui.theme.PoppinsFontFamily
 import com.example.uikit.utils.AppLogger
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
 import com.example.uikit.ui.theme.Caption2Regular
 
 /**
@@ -50,8 +51,18 @@ import com.example.uikit.ui.theme.Caption2Regular
  * Автор создания: Участник №67
  */
 
+@Preview(showBackground = true)
 @Composable
-fun BasicTextFieldBlya(
+fun PRAppTextField(){
+    AppTextField(
+        "Full Name",
+        "",
+        onValueChange = {}
+    )
+}
+
+@Composable
+fun AppTextField(
     header: String,
     value: String,
     onValueChange: (String) -> Unit,
@@ -60,7 +71,7 @@ fun BasicTextFieldBlya(
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
-        modifier = Modifier.fillMaxWidth().then(modifier),
+        modifier = Modifier.fillMaxWidth().then(modifier).padding(horizontal = 31.dp),
         decorationBox = {innerTextField ->
             if(value.isEmpty()){
                 Text(header, style = Caption2Regular)
@@ -74,6 +85,7 @@ fun BasicTextFieldBlya(
     Box(
         modifier = Modifier
             .then(modifier)
+            .padding(horizontal = 31.dp)
             .fillMaxWidth()
             .height(1.dp)
             .background(brush = PinkGradient)
